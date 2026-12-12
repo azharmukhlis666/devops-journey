@@ -8,3 +8,8 @@ Setiap user memiliki Public Key yang berbeda-beda, satu sistem operasi Linux bis
 Buat user deploy dengan home directory, lalu tambahkan ke group www-data tanpa menghapus group lain.
 Menggunakan perintah "groups deploy" untuk mengetahui user yang baru dibuat masuk ke dalam grup mana saja
 Menggunakan sudo usermod -aG www-data deploy. karena usermod memodifikasi pengaturan user maka harus menggunakan sudo
+
+systemctl status nginx = terdapat error, port 80 digunakan aplikasi lain
+langkah yang dilakukan yaitu melakukan cek service port 80 dengan perintah sudo ss -tulpn | grep ':80'
+port 80 yang digunakan apache2 akan diganti ke nginx, maka apache2 dimatikan
+restart service nginx dengan perintah sudo systemctl restart nginx
