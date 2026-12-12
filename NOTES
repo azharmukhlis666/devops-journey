@@ -1,1 +1,10 @@
+Konfigurasi Git & koneksi ke GitHub
 
+Ketika membuat SSH Key dengan perintah ssh-keygen -t ed25519 -C "email@kamu.com" terdapat pesan error yaitu "Key is invalid. You must supply a key in OpenSSH public key format"
+/home/pariah/.ssh/ di dalam direktori tersebut terdapat 2 file berisi ssh-keygen yang berisi Private key dan Public key dengan nama id_ed25519 dan id_ed25519.pub
+Key yang ditambahkan di Github yaitu Public Key di dalam file id_ed25519.pub
+Setiap user memiliki Public Key yang berbeda-beda, satu sistem operasi Linux bisa memiliki lebih dari satu SSH Key
+
+Buat user deploy dengan home directory, lalu tambahkan ke group www-data tanpa menghapus group lain.
+Menggunakan perintah "groups deploy" untuk mengetahui user yang baru dibuat masuk ke dalam grup mana saja
+Menggunakan sudo usermod -aG www-data deploy. karena usermod memodifikasi pengaturan user maka harus menggunakan sudo
